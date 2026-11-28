@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: reporter-agent
+    runtime: python
+    plan: free
+    buildCommand: pip install uv && uv sync --frozen
+    startCommand: uv run --frozen python app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.12
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: openrouter/free
+      - key: HOW_MANY_SEARCHES
+        value: "5"
+      - key: USE_EMAIL
+        value: "true"
+      - key: EMAIL_ADDRESS
+        sync: false
+      - key: EMAIL_SMTP_SERVER
+        sync: false
+      - key: EMAIL_APP_PASSWORD
+        sync: false
